@@ -130,7 +130,7 @@
     </div>
 
     <div class="absolute z-10 bottom-[calc(21%+54px)] right-6 w-[20rem] sm:w-[28rem] lg:w-[36rem] hero-float">
-        <img id="heroHeadline" src="assets/hero-headline-dark.png" alt="Engineering the Future of Electronics, Automation &amp; Code" class="w-full h-auto object-contain tilt-3d" style="transition: opacity 0.6s ease-in-out;">
+        <img id="heroHeadline" src="assets/hero-headline-dark.png?v=3" alt="Engineering the Future of Electronics, Automation &amp; Code" class="w-full h-auto object-contain tilt-3d" style="transition: opacity 0.6s ease-in-out;">
     </div>
 
     <div class="scanbeam z-[5]"></div>
@@ -326,8 +326,8 @@ document.querySelectorAll('.circuit-canvas').forEach(startCircuitCanvas);
         }
         if (heroHeadline) {
             heroHeadline.src = isLight
-                ? 'assets/hero-headline-dark.png'
-                : 'assets/hero-headline-light.png';
+                ? 'assets/hero-headline-dark.png?v=3'
+                : 'assets/hero-headline-light.png?v=3';
         }
     }
     applySceneContrast(images[0].light);
