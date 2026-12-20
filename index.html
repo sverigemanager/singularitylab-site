@@ -4,68 +4,167 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SINGULARITY LAB — Website Under Construction | Helsingborg, Sweden</title>
-<meta name="description" content="Independent multidisciplinary engineering organization in Helsingborg, Sweden. Developing a power-quality measurement and monitoring ecosystem. Currently under development.">
+<meta name="description" content="Independent multidisciplinary engineering organization in Helsingborg, Sweden. Developing a power-quality measurement and monitoring ecosystem. Website under construction.">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    obsidian: '#0A0A0C', surface: '#121318', borderBase: '#1F222C',
+                    electricCyan: '#00E5FF', primaryText: '#F3F4F6', mutedText: '#9CA3AF'
+                },
+                fontFamily: {
+                    sans: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
+                    mono: ['"JetBrains Mono"', 'monospace'],
+                }
+            }
+        }
+    }
+</script>
 <style>
-  :root {
-    --bg: #0A0A0C; --panel: #121318; --border: #1F222C;
-    --cyan: #00E5FF; --text: #F3F4F6; --muted: #9CA3AF;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: var(--bg); color: var(--text);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    line-height: 1.6; min-height: 100vh;
-  }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 64px; }
-  header { border-bottom: 1px solid var(--border); padding-bottom: 32px; margin-bottom: 32px; }
-  .logo { font-family: 'Consolas', monospace; font-size: 34px; font-weight: 700; letter-spacing: 7px;
-          color: var(--cyan); text-transform: uppercase; margin-bottom: 8px; }
-  h1 { font-size: 28px; font-weight: 700; margin: 8px 0 4px; }
-  .tagline { color: var(--muted); font-size: 15px; }
-  .status {
-    display: inline-block; margin-top: 20px; padding: 8px 16px;
-    border: 1px solid var(--cyan); border-radius: 6px;
-    color: var(--cyan); font-size: 13px; font-family: 'Consolas', monospace;
-  }
-  section { margin-bottom: 36px; }
-  h2 { font-size: 16px; color: var(--cyan); font-family: 'Consolas', monospace;
-       letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
-  p { color: var(--text); font-size: 15px; margin-bottom: 12px; }
-  .muted { color: var(--muted); }
-  .panel { background: var(--panel); border: 1px solid var(--border);
-           border-radius: 8px; padding: 20px 24px; }
-  ul { margin: 8px 0 8px 20px; color: var(--muted); font-size: 15px; }
-  li { margin-bottom: 4px; }
-  .svenska { border-top: 1px dashed var(--border); padding-top: 28px; margin-top: 40px; }
-  .svenska p, .svenska li { font-size: 14px; }
-  footer { border-top: 1px solid var(--border); padding-top: 24px; margin-top: 40px;
-           color: var(--muted); font-size: 13px; }
-  footer .imprint { font-family: 'Consolas', monospace; font-size: 12px; line-height: 1.8; }
-  a { color: var(--cyan); text-decoration: none; }
+    body {
+        background-color: #0A0A0C; color: #F3F4F6;
+        font-family: 'Space Grotesk', 'Inter', sans-serif;
+        overflow-x: hidden;
+    }
+    ::selection { background-color: #00E5FF; color: #0A0A0C; }
+
+    #heroBgA, #heroBgB { transition: opacity 1.4s ease-in-out; }
+
+    .hero-float {
+        animation: heroFloat 7.5s ease-in-out infinite;
+        will-change: transform;
+    }
+    @keyframes heroFloat {
+        0%   { transform: translate(0px, 0px); }
+        25%  { transform: translate(8px, -14px); }
+        50%  { transform: translate(0px, -20px); }
+        75%  { transform: translate(-8px, -12px); }
+        100% { transform: translate(0px, 0px); }
+    }
+
+    .scanbeam {
+        position: absolute;
+        left: 0; right: 0;
+        height: 120px;
+        top: -120px;
+        background: linear-gradient(to bottom,
+            transparent 0%,
+            rgba(0, 229, 255, 0.02) 30%,
+            rgba(0, 229, 255, 0.10) 70%,
+            rgba(0, 229, 255, 0.28) 96%,
+            rgba(160, 245, 255, 0.75) 100%);
+        filter: blur(1px);
+        animation: scanline 7s cubic-bezier(0.45, 0, 0.35, 1) infinite;
+        pointer-events: none;
+    }
+    @keyframes scanline {
+        0%   { transform: translateY(0);       opacity: 0; }
+        8%   { opacity: 1; }
+        55%  { transform: translateY(calc(90vh + 120px)); opacity: 1; }
+        62%  { opacity: 0; }
+        100% { transform: translateY(calc(90vh + 120px)); opacity: 0; }
+    }
+
+    .kenburns {
+        animation: kenburns 26s ease-in-out infinite alternate;
+        transform-origin: 42% 62%;
+    }
+    @keyframes kenburns {
+        0%   { transform: scale(1.02) translate(0, 0); }
+        100% { transform: scale(1.10) translate(-1.2%, -1.6%); }
+    }
+
+    .tilt-3d {
+        transform: perspective(700px) rotateX(0deg) rotateY(0deg);
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform;
+    }
+
+    .pcb-grid {
+        background-image:
+            radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.08), transparent 50%),
+            linear-gradient(rgba(31, 34, 44, 0.35) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(31, 34, 44, 0.35) 1px, transparent 1px);
+        background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* ------- honest content below the hero ------- */
+    .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 64px; }
+    .uc-badge {
+        display: inline-block; padding: 10px 18px;
+        border: 1px solid #00E5FF; border-radius: 6px;
+        color: #00E5FF; font-size: 13px; font-family: 'JetBrains Mono', monospace;
+        line-height: 1.7; text-align: left;
+    }
+    section.block { margin-bottom: 36px; }
+    h2.c {
+        font-size: 15px; color: #00E5FF; font-family: 'JetBrains Mono', monospace;
+        letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; font-weight: 700;
+    }
+    p.c { color: #F3F4F6; font-size: 15px; margin-bottom: 12px; line-height: 1.6; }
+    .muted { color: #9CA3AF; }
+    .panel { background: #121318; border: 1px solid #1F222C; border-radius: 8px; padding: 20px 24px; }
+    ul.c { margin: 8px 0 8px 20px; color: #9CA3AF; font-size: 15px; line-height: 1.6; }
+    ul.c li { margin-bottom: 4px; }
+    .svenska { border-top: 1px dashed #1F222C; padding-top: 28px; margin-top: 40px; }
+    footer.f { border-top: 1px solid #1F222C; padding-top: 24px; margin-top: 40px; color: #9CA3AF; font-size: 13px; }
+    footer.f .imprint { font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.8; }
+    a.clink { color: #00E5FF; text-decoration: none; }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-<header>
-  <div class="logo">SINGULARITY LAB</div>
-  <h1>Multidisciplinary Engineering &amp; Technology Development</h1>
-  <div class="tagline">Helsingborg, Sweden</div>
-  <div class="status">● WEBSITE UNDER CONSTRUCTION — FULL VERSION COMING SOON<br>WEBBPLATSEN ÄR UNDER UPPBYGGNAD — FULLSTÄNDIG VERSION KOMMER SNART</div>
-</header>
+<!-- ============ HERO SCREEN ============ -->
+<section id="home" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden pcb-grid pt-12 pb-20">
+    <img id="heroBgA" src="assets/singularity-lab-banner-bench.jpg" alt="" style="object-position: center center" class="absolute inset-0 w-full h-full object-cover opacity-100 pointer-events-none select-none kenburns">
+    <img id="heroBgB" src="assets/singularity-lab-banner-people.jpg" alt="" style="object-position: center center; opacity: 0" class="absolute inset-0 w-full h-full object-cover opacity-100 pointer-events-none select-none kenburns">
 
-<section>
-  <h2>Who we are</h2>
-  <p>SINGULARITY LAB is an independent multidisciplinary engineering organization based in Helsingborg, Sweden. Our scope brings together power electronics, electrical engineering, embedded systems, industrial automation, software development, energy technologies and applied prototyping.</p>
-  <p class="muted">We combine cross-disciplinary engineering competence with AI-supported development workflows, while human engineering responsibility for all technical decisions and results remains with us.</p>
+    <div class="absolute z-10 top-[40px] left-[calc(12%-2.5rem)] w-[38rem] sm:w-[46rem] lg:w-[56rem] hero-float" style="animation-delay: -3.2s">
+        <img id="heroLogo" src="assets/singularity-lab-logo-3d.png" alt="SINGULARITY LAB" class="w-full h-auto object-contain tilt-3d" style="filter: none; transition: filter 1.2s ease-in-out;">
+    </div>
+
+    <div class="absolute z-10 bottom-[calc(21%+54px)] right-6 w-[20rem] sm:w-[28rem] lg:w-[36rem] hero-float">
+        <img id="heroHeadline" src="assets/hero-headline-dark.png" alt="Engineering the Future of Electronics, Automation &amp; Code" class="w-full h-auto object-contain tilt-3d" style="transition: opacity 0.6s ease-in-out;">
+    </div>
+
+    <div class="scanbeam z-[5]"></div>
+
+    <canvas data-net="main" data-color="#1d4ed8"  style="bottom:4%; right:2%; width:44%; height:26%;" class="circuit-canvas absolute pointer-events-none z-[2] opacity-40"></canvas>
+    <canvas data-net="left" data-color="#0891b2"  style="top:4%; left:1%; width:46%; height:24%;" class="circuit-canvas absolute pointer-events-none z-[2] opacity-30"></canvas>
+    <canvas data-net="bottom-left" data-color="#7c3aed" style="top:12%; left:4%; width:42%; height:22%;" class="circuit-canvas absolute pointer-events-none z-[2] opacity-30"></canvas>
+    <canvas data-net="center" data-color="#d97706" style="top:2%; left:8%; width:40%; height:20%;" class="circuit-canvas absolute pointer-events-none z-[2] opacity-30"></canvas>
+    <canvas data-net="right" data-color="#dc2626" style="bottom:10%; right:6%; width:38%; height:22%;" class="circuit-canvas absolute pointer-events-none z-[2] opacity-30"></canvas>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-right"></div>
+    </div>
 </section>
 
-<section>
-  <h2>What we are developing</h2>
-  <p>Our principal initiative, <strong>SINGULARITY</strong>, is a power-quality measurement and monitoring ecosystem in development. It combines measurement hardware at two metrological levels (Class S and Class A targets), communication infrastructure, software, mobile access and cloud services — designed for honest data traceability and adaptability to national regulatory frameworks.</p>
+<!-- ============ HONEST CONTENT ============ -->
+<div class="wrap">
+
+<div style="margin-bottom:40px">
+  <div class="uc-badge">● WEBSITE UNDER CONSTRUCTION — FULL VERSION COMING SOON<br>WEBBPLATSEN ÄR UNDER UPPBYGGNAD — FULLSTÄNDIG VERSION KOMMER SNART</div>
+</div>
+
+<section class="block">
+  <h2 class="c">Who we are</h2>
+  <p class="c">SINGULARITY LAB is an independent multidisciplinary engineering organization based in Helsingborg, Sweden. Our scope brings together power electronics, electrical engineering, embedded systems, industrial automation, software development, energy technologies and applied prototyping.</p>
+  <p class="c muted">We combine cross-disciplinary engineering competence with AI-supported development workflows, while human engineering responsibility for all technical decisions and results remains with us.</p>
+</section>
+
+<section class="block">
+  <h2 class="c">What we are developing</h2>
+  <p class="c">Our principal initiative, <strong>SINGULARITY</strong>, is a power-quality measurement and monitoring ecosystem in development. It combines measurement hardware at two metrological levels (Class S and Class A targets), communication infrastructure, software, mobile access and cloud services — designed for honest data traceability and adaptability to national regulatory frameworks.</p>
   <div class="panel">
-    <p style="margin-bottom:8px"><strong>An honest note on status:</strong></p>
-    <ul>
+    <p class="c" style="margin-bottom:8px"><strong>An honest note on status:</strong></p>
+    <ul class="c">
       <li>The hardware products are <strong>currently under development</strong> — they do not yet exist as finished products.</li>
       <li>Technical objectives, implemented features and independently verified performance are separate categories in everything we publish.</li>
       <li>No product certification or regulatory approval is claimed at this stage.</li>
@@ -73,24 +172,24 @@
   </div>
 </section>
 
-<section>
-  <h2>Engineering background</h2>
-  <p>The organization is led by an engineer with more than 26 years of experience in power electronics, including 16 years of continuous manufacturer-level technical training received from Sony, Panasonic and Samsung.</p>
+<section class="block">
+  <h2 class="c">Engineering background</h2>
+  <p class="c">The organization is led by an engineer with more than 26 years of experience in power electronics, including 16 years of continuous manufacturer-level technical training received from Sony, Panasonic and Samsung.</p>
 </section>
 
-<section>
-  <h2>Dialogue</h2>
-  <p>We welcome professional dialogue with universities, research institutes, energy companies, industrial organizations and institutional stakeholders — for technical exchange, independent evaluation and practical collaboration.</p>
-  <p class="muted">Contact: <a href="mailto:info@singularitylab.se">info@singularitylab.se</a></p>
+<section class="block">
+  <h2 class="c">Contact</h2>
+  <p class="c muted">We welcome professional dialogue with universities, energy companies, industrial partners and institutions.</p>
+  <p class="c muted">Contact: <a class="clink" href="mailto:info@singularitylab.se">info@singularitylab.se</a></p>
 </section>
 
-<section class="svenska">
-  <h2>På svenska</h2>
-  <p class="muted">SINGULARITY LAB är en oberoende tvärdisciplinär teknikutvecklingsorganisation i Helsingborg. Vi utvecklar för närvarande ett ekosystem för mätning och övervakning av elkvalitet. Produkterna är under utveckling och finns ännu inte som färdiga produkter. Vi gör aldrig anspråk på certifiering eller verifierade prestanda som inte är oberoende dokumenterade.</p>
-  <p class="muted">Vi välkomnar professionell dialog med universitet, energibolag, industriföretag och institutioner. Kontakt: <a href="mailto:info@singularitylab.se">info@singularitylab.se</a></p>
+<section class="svenska block">
+  <h2 class="c">På svenska</h2>
+  <p class="c muted">SINGULARITY LAB är en oberoende tvärdisciplinär teknikutvecklingsorganisation i Helsingborg. Vi utvecklar för närvarande ett ekosystem för mätning och övervakning av elkvalitet. Produkterna är under utveckling och finns ännu inte som färdiga produkter. Vi gör aldrig anspråk på certifiering eller verifierade prestanda som inte är oberoende dokumenterade.</p>
+  <p class="c muted">Vi välkomnar professionell dialog med universitet, energibolag, industriföretag och institutioner. Kontakt: <a class="clink" href="mailto:info@singularitylab.se">info@singularitylab.se</a></p>
 </section>
 
-<footer>
+<footer class="f">
   <div class="imprint">
     SINGULARITY LAB · Helsingborg, Sweden<br>
     Contact: [Contact person] · info@singularitylab.se<br>
@@ -100,5 +199,211 @@
 </footer>
 
 </div>
+
+<script>
+/* ============ CIRCUIT / PARTICLE CANVAS (multi-instance) ============ */
+function startCircuitCanvas(canvas) {
+    const ctx = canvas.getContext('2d');
+    const netColor = canvas.getAttribute('data-color') || '#00E5FF';
+    const _hc = netColor.replace('#', '');
+    const cr = parseInt(_hc.substr(0, 2), 16), cg = parseInt(_hc.substr(2, 2), 16), cb = parseInt(_hc.substr(4, 2), 16);
+    let width, height;
+    let nodes = [];
+    const NODE_COUNT = 36;
+    const MAX_DIST = 130;
+
+    function resize() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+    }
+    function createNodes() {
+        nodes = [];
+        for (let i = 0; i < NODE_COUNT; i++) {
+            nodes.push({
+                x: Math.random() * width, y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45,
+                radius: Math.random() * 2 + 1.2
+            });
+        }
+    }
+    window.addEventListener('resize', () => { resize(); createNodes(); });
+    resize();
+    createNodes();
+
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+                const dx = nodes[i].x - nodes[j].x;
+                const dy = nodes[i].y - nodes[j].y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < MAX_DIST) {
+                    const alpha = (1 - dist / MAX_DIST) * 0.28;
+                    ctx.beginPath();
+                    ctx.strokeStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + alpha + ')';
+                    ctx.lineWidth = 1;
+                    ctx.moveTo(nodes[i].x, nodes[i].y);
+                    if (Math.abs(dx) > Math.abs(dy)) { ctx.lineTo(nodes[j].x, nodes[i].y); }
+                    else { ctx.lineTo(nodes[i].x, nodes[j].y); }
+                    ctx.lineTo(nodes[j].x, nodes[j].y);
+                    ctx.stroke();
+                }
+            }
+        }
+        for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx; n.y += n.vy;
+            if (n.x < 0 || n.x > width) n.vx *= -1;
+            if (n.y < 0 || n.y > height) n.vy *= -1;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+            ctx.fillStyle = netColor;
+            ctx.fill();
+        }
+        requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+}
+document.querySelectorAll('.circuit-canvas').forEach(startCircuitCanvas);
+
+/* ============ SUBTLE 3D TILT ON HOVER ============ */
+(function () {
+    const MAX_DEG_Y = 12, MAX_DEG_X = 18, SCALE = 1.015;
+    function attachTilt(el) {
+        let raf = null;
+        el.addEventListener('mousemove', (ev) => {
+            const r = el.getBoundingClientRect();
+            const px = (ev.clientX - r.left) / r.width - 0.5;
+            const py = (ev.clientY - r.top) / r.height - 0.5;
+            if (raf) cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(() => {
+                el.style.transition = 'transform 0.12s ease-out';
+                el.style.transform =
+                    'perspective(700px) rotateX(' + (-py * MAX_DEG_X * 2).toFixed(2) + 'deg)' +
+                    ' rotateY(' + (px * MAX_DEG_Y * 2).toFixed(2) + 'deg)' +
+                    ' scale(' + SCALE + ')';
+            });
+        });
+        el.addEventListener('mouseleave', () => {
+            if (raf) cancelAnimationFrame(raf);
+            el.style.transition = 'transform 2.8s cubic-bezier(0.22, 0.61, 0.21, 1)';
+            el.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+    }
+    document.querySelectorAll('.tilt-3d').forEach(attachTilt);
+})();
+
+/* ============ HERO BACKGROUND MORPH — scanner beam rewrites the image ============ */
+(function () {
+    const beam = document.querySelector('.scanbeam');
+    const hero = document.getElementById('home');
+    const layerA = document.getElementById('heroBgA');
+    const layerB = document.getElementById('heroBgB');
+    if (!beam || !hero || !layerA || !layerB) return;
+    layerB.style.zIndex = '1';
+    layerB.style.opacity = '1';
+    layerA.style.zIndex = '0';
+    const images = [
+        { src: 'assets/singularity-lab-banner-bench.jpg', light: true },
+        { src: 'assets/singularity-lab-banner-robotics.jpg', light: true },
+        { src: 'assets/singularity-lab-banner-people.jpg', light: true },
+        { src: 'assets/singularity-lab-banner-design.jpg', light: true },
+        { src: 'assets/singularity-lab-banner-bga.jpg', light: true },
+        { src: 'assets/singularity-lab-banner-additive.jpg', light: false },
+        { src: 'assets/singularity-lab-banner-prototype.jpg', light: false },
+        { src: 'assets/singularity-lab-banner-automation.jpg', light: false },
+        { src: 'assets/singularity-lab-banner-atrium-green.jpg', light: true }
+    ];
+    images.forEach((it) => { const im = new Image(); im.src = it.src; });
+
+    const heroLogo = document.getElementById('heroLogo');
+    const heroHeadline = document.getElementById('heroHeadline');
+    function applySceneContrast(isLight) {
+        if (heroLogo) {
+            heroLogo.style.filter = isLight
+                ? 'none'
+                : 'invert(1) brightness(1.15) drop-shadow(0 0 30px rgba(255,255,255,0.35))';
+        }
+        if (heroHeadline) {
+            heroHeadline.src = isLight
+                ? 'assets/hero-headline-dark.png'
+                : 'assets/hero-headline-light.png';
+        }
+    }
+    applySceneContrast(images[0].light);
+    let idx = 0;
+    let morphing = false;
+
+    layerA.src = images[0].src;
+    layerB.style.clipPath = 'inset(0 0 100% 0)';
+
+    beam.addEventListener('animationiteration', () => {
+        idx = (idx + 1) % images.length;
+        layerB.src = images[idx].src;
+        applySceneContrast(images[idx].light);
+        layerB.style.clipPath = 'inset(0 0 100% 0)';
+        morphing = true;
+    });
+
+    function tick() {
+        if (morphing) {
+            const heroR = hero.getBoundingClientRect();
+            const beamR = beam.getBoundingClientRect();
+            const edgeY = beamR.bottom - heroR.top;
+            const hidden = Math.max(0, heroR.height - edgeY);
+            layerB.style.clipPath = 'inset(0 0 ' + hidden + 'px 0)';
+            if (hidden <= 0) {
+                layerA.src = layerB.src;
+                layerB.style.clipPath = 'inset(0 0 100% 0)';
+                morphing = false;
+            }
+        }
+        requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+})();
+
+/* ============ SCANNER-DRIVEN TILT ============ */
+(function () {
+    const beam = document.querySelector('.scanbeam');
+    if (!beam) return;
+    const tilts = Array.from(document.querySelectorAll('.tilt-3d'));
+    if (!tilts.length) return;
+    tilts.forEach((el) => {
+        el._hoverTilt = false;
+        el._scanTilt = false;
+        el.addEventListener('mouseenter', () => { el._hoverTilt = true; });
+        el.addEventListener('mouseleave', () => { el._hoverTilt = false; });
+    });
+    function tick() {
+        const beamR = beam.getBoundingClientRect();
+        const edgeY = beamR.bottom;
+        tilts.forEach((el) => {
+            if (el._hoverTilt) return;
+            const r = el.getBoundingClientRect();
+            if (r.width === 0) return;
+            const inBand = beamR.bottom > r.top && beamR.top < r.bottom;
+            if (!inBand) {
+                if (el._scanTilt) {
+                    el._scanTilt = false;
+                    el.style.transition = 'transform 2.8s cubic-bezier(0.22, 0.61, 0.21, 1)';
+                    el.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) scale(1)';
+                }
+                return;
+            }
+            const prog = Math.min(1, Math.max(0, (edgeY - r.top) / r.height));
+            const bump = Math.sin(prog * Math.PI);
+            el._scanTilt = true;
+            el.style.transition = 'transform 0.25s ease-out';
+            el.style.transform =
+                'perspective(700px) rotateX(' + (bump * 14).toFixed(2) + 'deg)' +
+                ' rotateY(' + (bump * 4).toFixed(2) + 'deg) scale(1.015)';
+        });
+        requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+})();
+</script>
+
 </body>
 </html>
